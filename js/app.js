@@ -32,6 +32,15 @@ class ARCApp {
         if (this.navLinksContainer) {
           this.navLinksContainer.classList.remove('mobile-open');
         }
+        if (this.mobileMenuBtn) {
+          this.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          this.mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+          const icon = this.mobileMenuBtn.querySelector('i');
+          if (icon) {
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-xmark');
+          }
+        }
       }
 
       // Modal close button
@@ -43,9 +52,30 @@ class ARCApp {
     // Mobile menu toggle
     if (this.mobileMenuBtn) {
       this.mobileMenuBtn.addEventListener('click', () => {
-        this.navLinksContainer.classList.toggle('mobile-open');
+        const isOpen = this.navLinksContainer.classList.toggle('mobile-open');
+        this.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        this.mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        const icon = this.mobileMenuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars', !isOpen);
+          icon.classList.toggle('fa-xmark', isOpen);
+        }
       });
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.navLinksContainer && this.navLinksContainer.classList.contains('mobile-open')) {
+        this.navLinksContainer.classList.remove('mobile-open');
+        this.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        this.mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+        const icon = this.mobileMenuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+        this.mobileMenuBtn.focus();
+      }
+    });
 
     // Hash change routing
     window.addEventListener('hashchange', () => {
@@ -185,7 +215,24 @@ class ARCApp {
   }
 
   renderView(route, param = null) {
+    this.stopCoverflowAutoPlay();
+    if (this.heroMediaTimeout) {
+      clearTimeout(this.heroMediaTimeout);
+      this.heroMediaTimeout = null;
+    }
+    if (this.heroVideoTimeout) {
+      clearTimeout(this.heroVideoTimeout);
+      this.heroVideoTimeout = null;
+    }
+    const previousHeroVideo = document.getElementById('hero-bg-video');
+    if (previousHeroVideo) previousHeroVideo.pause();
+    if (this.heroVisibilityObserver) {
+      this.heroVisibilityObserver.disconnect();
+      this.heroVisibilityObserver = null;
+    }
+    document.body.classList.remove('home-hero-past');
     this.currentView = route;
+    document.body.classList.toggle('home-view-active', route === 'home');
     this.updateActiveNav(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -281,143 +328,28 @@ class ARCApp {
     `).join('');
 
     this.viewContainer.innerHTML = `
-      <!-- Hero Section with Background Video + Sliding Photos -->
-      <section class="hero-section">
-        <!-- Media Slideshow Background -->
-        <div class="hero-media-wrapper">
-          <!-- Video Layer (Plays first) -->
-          <video id="hero-bg-video" class="hero-media-layer active" autoplay muted playsinline poster="assets/construction-service.jpg">
+      <section class="hero-section" aria-label="ARC Associates architectural showcase">
+        <div class="hero-media-wrapper" aria-hidden="true">
+          <video id="hero-bg-video" class="hero-media-layer active" autoplay muted loop playsinline preload="metadata" poster="assets/construction-service.jpg">
             <source src="assets/hero-bg.mp4" type="video/mp4" />
           </video>
-          <!-- Photo Slide Layers (Slide in smoothly after video) -->
+          <div class="hero-media-layer hero-media-fallback" style="background-image: url('assets/construction-service.jpg');"></div>
           <div class="hero-media-layer" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"></div>
           <div class="hero-media-layer" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80');"></div>
           <div class="hero-media-layer" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80');"></div>
           <div class="hero-media-layer" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80');"></div>
-
-          <!-- Dark Gradient Vignette for Text Contrast -->
           <div class="hero-media-overlay"></div>
         </div>
-
-        <div class="hero-glow"></div>
-
-        <div class="container hero-container">
-          <!-- Left Column: Typography, Checklist, Actions, Stats -->
-          <div class="hero-content">
-            <div class="hero-eyebrow-tag">
-              Civil Engineering &amp; Luxury Interiors • Estd 1998
-            </div>
-
-            <h1 class="hero-title-serif">
-              <span class="title-italic-gold">Luxury</span> Interior Designers &amp;<br>
-              <span class="title-line-nowrap">Builders In Cuddalore</span>
-            </h1>
-
-            <!-- Desktop Details (Hidden on mobile to keep video clean & unobstructed) -->
-            <p class="hero-desc desktop-hero-only">
-              Turnkey civil construction &amp; luxury bespoke interiors for premium 2, 3 &amp; 4 BHK homes and villas. Designed by certified architects, built with structural excellence, and delivered at a guaranteed fixed price.
-            </p>
-
-            <div class="hero-checklist desktop-hero-only">
-              <div class="hero-check-item">
-                <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-                <span>Complimentary 3D elevation &amp; floor plan before you pay anything</span>
-              </div>
-              <div class="hero-check-item">
-                <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-                <span>100% itemised quote (BOQ) with zero hidden costs</span>
-              </div>
-              <div class="hero-check-item">
-                <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-                <span>Guaranteed handover date • 10-year certified structural warranty</span>
-              </div>
-            </div>
-
-            <div class="hero-actions">
-              <!-- PRIMARY HIGHLIGHTED CTA: VIBRANT WARM GOLD -->
-              <a href="#contact" data-nav="contact" class="btn btn-hero-highlight">
-                <i class="fas fa-calendar-check"></i> Book Free Consultation
-              </a>
-              <!-- SECONDARY CTA: EXPLORE OUR SERVICES & PROJECTS -->
-              <a href="#services" data-nav="services" class="btn btn-hero-secondary">
-                <i class="fas fa-layer-group"></i> Explore Our Services
-              </a>
-            </div>
-
-            <!-- Desktop Stats Row (Hidden on mobile) -->
-            <div class="hero-stats desktop-hero-only">
-              <div class="stat-item">
-                <h3 id="hero-stat-projects">580+</h3>
-                <p>Homes &amp; Villas Delivered</p>
-              </div>
-              <div class="stat-item">
-                <h3 id="hero-stat-years">26+ Yrs</h3>
-                <p>Heritage Since 1998</p>
-              </div>
-              <div class="stat-item">
-                <h3 id="hero-stat-warranty">10 Yrs</h3>
-                <p>Structural Warranty</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MOBILE HERO DETAILS SECTION (Only visible on mobile screens, directly below video) -->
-      <section class="hero-mobile-details-section mobile-hero-only">
-        <div class="container">
-          <!-- 3 Stats in clean mobile cards -->
-          <div class="hero-mobile-stats-grid">
-            <div class="mobile-stat-card">
-              <div class="mobile-stat-icon"><i class="fas fa-home"></i></div>
-              <div class="mobile-stat-info">
-                <h3 id="hero-stat-projects-mob">580+</h3>
-                <p>Homes Delivered</p>
-              </div>
-            </div>
-            <div class="mobile-stat-card">
-              <div class="mobile-stat-icon"><i class="fas fa-award"></i></div>
-              <div class="mobile-stat-info">
-                <h3 id="hero-stat-years-mob">26+ Yrs</h3>
-                <p>Heritage 1998</p>
-              </div>
-            </div>
-            <div class="mobile-stat-card">
-              <div class="mobile-stat-icon"><i class="fas fa-shield-halved"></i></div>
-              <div class="mobile-stat-info">
-                <h3 id="hero-stat-warranty-mob">10 Yrs</h3>
-                <p>Warranty</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Description -->
-          <p class="hero-mobile-desc">
-            Turnkey civil construction &amp; luxury bespoke interiors for premium 2, 3 &amp; 4 BHK homes and villas. Designed by certified architects, built with structural excellence, and delivered at a guaranteed fixed price.
-          </p>
-
-          <!-- Checklist -->
-          <div class="hero-mobile-checklist">
-            <div class="hero-check-item">
-              <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-              <span>Complimentary 3D elevation &amp; floor plan before you pay anything</span>
-            </div>
-            <div class="hero-check-item">
-              <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-              <span>100% itemised quote (BOQ) with zero hidden costs</span>
-            </div>
-            <div class="hero-check-item">
-              <span class="hero-check-icon"><i class="fas fa-check"></i></span>
-              <span>Guaranteed handover date • 10-year certified structural warranty</span>
-            </div>
-          </div>
-        </div>
+        <button class="hero-scroll-indicator" type="button" aria-label="Scroll down to explore">
+          <span class="hero-scroll-mouse" aria-hidden="true"><span></span></span>
+          <span>Scroll Down</span>
+        </button>
       </section>
 
       <!-- MATERIALS & HARDWARE WE USE (TOP RUNNING MARQUEE) -->
       \n
       <!-- Services Section (Matching Reference Style: Dark Gradient Overlay Cards) -->
-      <section class="section">
+      <section class="section" id="home-content">
         <div class="container">
           <div class="section-header">
             <div class="badge badge-gold" style="margin: 0 auto 8px;">What We Build &amp; Design</div>
@@ -752,7 +684,7 @@ class ARCApp {
     `;
 
     this.initCoverflow();
-    this.animateHeroCounters();
+    this.initHeroScrollIndicator();
     this.initHeroMediaSlideshow();
   }
 
@@ -762,72 +694,96 @@ class ARCApp {
   initHeroMediaSlideshow() {
     const video = document.getElementById('hero-bg-video');
     const layers = document.querySelectorAll('.hero-media-layer');
-    if (!layers || layers.length <= 1) return;
+    if (!video || layers.length <= 2) return;
 
-    if (this.heroMediaInterval) {
-      clearInterval(this.heroMediaInterval);
-      this.heroMediaInterval = null;
-    }
-    if (this.heroVideoTimeout) {
-      clearTimeout(this.heroVideoTimeout);
-      this.heroVideoTimeout = null;
-    }
-
-    let currentIndex = 0;
+    if (this.heroMediaTimeout) clearTimeout(this.heroMediaTimeout);
+    if (this.heroVideoTimeout) clearTimeout(this.heroVideoTimeout);
+    video.muted = true;
+    let hasShownVideo = false;
 
     const setLayer = (targetIdx) => {
       layers.forEach((l, i) => {
-        if (i === targetIdx) {
-          l.classList.add('active');
-          if (l.tagName === 'VIDEO') {
-            l.currentTime = 0;
-            l.play().catch(() => {});
-          }
+        l.classList.toggle('active', i === targetIdx);
+      });
+    };
+
+    const schedule = (delay, callback) => {
+      if (this.heroMediaTimeout) clearTimeout(this.heroMediaTimeout);
+      this.heroMediaTimeout = setTimeout(callback, delay);
+    };
+
+    const showFallback = () => {
+      if (layers[0].classList.contains('active')) {
+        video.pause();
+        setLayer(1);
+        schedule(4500, () => showSlide(2));
+      }
+    };
+
+    const showSlide = (targetIndex) => {
+      setLayer(targetIndex);
+      if (targetIndex === 0) {
+        if (hasShownVideo && video.readyState > 0) video.currentTime = 0;
+        hasShownVideo = true;
+        this.heroVideoTimeout = setTimeout(showFallback, 6000);
+        const playback = video.play();
+        if (playback && typeof playback.then === 'function') {
+          playback.then(() => {
+            if (!layers[0].classList.contains('active')) return;
+            clearTimeout(this.heroVideoTimeout);
+            schedule(12000, () => showSlide(2));
+          }).catch(showFallback);
         } else {
-          l.classList.remove('active');
-          if (l.tagName === 'VIDEO') {
-            l.pause();
-          }
+          schedule(12000, () => showSlide(2));
         }
-      });
-      currentIndex = targetIdx;
-    };
-
-    const nextPhotoSlide = () => {
-      let nextIdx = (currentIndex + 1) % layers.length;
-      setLayer(nextIdx);
-
-      // If next is back to video (index 0)
-      if (nextIdx === 0) {
-        if (this.heroMediaInterval) {
-          clearInterval(this.heroMediaInterval);
-          this.heroMediaInterval = null;
-        }
+        return;
       }
+
+      video.pause();
+      const nextIndex = targetIndex === layers.length - 1 ? 0 : targetIndex + 1;
+      schedule(4500, () => showSlide(nextIndex));
     };
 
-    const startPhotoSlideshow = () => {
-      nextPhotoSlide();
-      if (!this.heroMediaInterval) {
-        this.heroMediaInterval = setInterval(nextPhotoSlide, 4500);
-      }
-    };
+    video.addEventListener('error', showFallback);
 
-    if (video) {
-      // When video ends, smoothly slide to next photos
-      video.addEventListener('ended', () => {
-        startPhotoSlideshow();
-      });
-
-      // Video timeout fallback: if video is very long or paused by browser policy, slide after 12s
-      this.heroVideoTimeout = setTimeout(() => {
-        if (currentIndex === 0) {
-          startPhotoSlideshow();
-        }
-      }, 12000);
-    } else {
-      this.heroMediaInterval = setInterval(nextPhotoSlide, 4500);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+      setLayer(1);
+      return;
     }
+
+    showSlide(0);
+  }
+
+  initHeroScrollIndicator() {
+    const hero = document.querySelector('.hero-section');
+    const indicator = document.querySelector('.hero-scroll-indicator');
+    const nextSection = document.getElementById('home-content');
+    if (!hero || !indicator || !nextSection) return;
+
+    indicator.addEventListener('click', () => {
+      nextSection.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      this.heroVisibilityObserver = new IntersectionObserver((entries) => {
+        indicator.classList.toggle('is-hidden', !entries[0].isIntersecting);
+        document.body.classList.toggle('home-hero-past', !entries[0].isIntersecting);
+      }, { threshold: 0.1 });
+      this.heroVisibilityObserver.observe(hero);
+      return;
+    }
+
+    const updateVisibility = () => {
+      const isPastHero = hero.getBoundingClientRect().bottom <= 0;
+      indicator.classList.toggle('is-hidden', isPastHero);
+      document.body.classList.toggle('home-hero-past', isPastHero);
+    };
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
   }
 
   selectQuoteHomeType(type, btnEl) {
