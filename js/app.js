@@ -250,6 +250,10 @@ class ARCApp {
       clearTimeout(this.heroVideoTimeout);
       this.heroVideoTimeout = null;
     }
+    if (this.heroContentTimeout) {
+      clearTimeout(this.heroContentTimeout);
+      this.heroContentTimeout = null;
+    }
     const previousHeroVideo = document.getElementById('hero-bg-video');
     if (previousHeroVideo) previousHeroVideo.pause();
     if (this.heroVisibilityObserver) {
@@ -717,6 +721,24 @@ class ARCApp {
     this.initCoverflow();
     this.initHeroScrollIndicator();
     this.initHeroMediaSlideshow();
+    this.initHeroContentReveal();
+  }
+
+  initHeroContentReveal() {
+    const content = document.querySelector('.hero-content-layer');
+    if (!content) return;
+
+    content.classList.remove('hero-content-visible');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      content.classList.add('hero-content-visible');
+      return;
+    }
+
+    this.heroContentTimeout = window.setTimeout(() => {
+      content.classList.add('hero-content-visible');
+      this.heroContentTimeout = null;
+    }, 6000);
   }
 
   /* ==========================================================================

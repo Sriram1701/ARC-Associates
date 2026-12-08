@@ -4133,6 +4133,15 @@ div.desktop-hero-only {
   max-width: 720px;
   color: #ffffff;
   text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 900ms ease, transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.hero-content-layer.hero-content-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-content-layer h1 {
@@ -4275,6 +4284,7 @@ div.desktop-hero-only {
 
   .hero-media-layer,
   .hero-scroll-indicator,
+  .hero-content-layer,
   .hero-scroll-mouse span {
     animation: none;
     transition: none;
