@@ -380,6 +380,24 @@ class ARCApp {
         </button>
       </section>
 
+      <!-- MATERIALS & HARDWARE WE USE (TOP RUNNING MARQUEE) -->
+      ${this.generateMaterialsMarqueeHtml('PREMIUM MATERIALS &amp; CERTIFIED HARDWARE WE USE')}
+
+      <!-- Services Section (Matching Reference Style: Dark Gradient Overlay Cards) -->
+      <section class="section" id="home-content">
+        <div class="container">
+          <div class="section-header">
+            <div class="badge badge-gold" style="margin: 0 auto 8px;">What We Build &amp; Design</div>
+            <h2 class="section-title">Architectural &amp; Construction Services</h2>
+            <p class="section-subtitle">
+              From foundation to bespoke interior finishes — complete turnkey civil construction, modular living, and precision remodeling across Cuddalore and Tamil Nadu.
+            </p>
+          </div>
+
+          ${this.renderServiceClassificationGrid()}
+        </div>
+      </section>
+
       <section class="home-founder-section" id="home-founder" aria-labelledby="home-founder-title">
         <div class="container home-founder-layout">
           <div class="home-founder-portrait">
@@ -399,24 +417,6 @@ class ARCApp {
               About Us <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
-        </div>
-      </section>
-
-      <!-- MATERIALS & HARDWARE WE USE (TOP RUNNING MARQUEE) -->
-      ${this.generateMaterialsMarqueeHtml('PREMIUM MATERIALS &amp; CERTIFIED HARDWARE WE USE')}
-
-      <!-- Services Section (Matching Reference Style: Dark Gradient Overlay Cards) -->
-      <section class="section" id="home-content">
-        <div class="container">
-          <div class="section-header">
-            <div class="badge badge-gold" style="margin: 0 auto 8px;">What We Build &amp; Design</div>
-            <h2 class="section-title">Architectural &amp; Construction Services</h2>
-            <p class="section-subtitle">
-              From foundation to bespoke interior finishes — complete turnkey civil construction, modular living, and precision remodeling across Cuddalore and Tamil Nadu.
-            </p>
-          </div>
-
-          ${this.renderServiceClassificationGrid()}
         </div>
       </section>
 
