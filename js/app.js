@@ -371,7 +371,7 @@ class ARCApp {
           <div class="hero-media-overlay"></div>
         </div>
         <div class="hero-content-layer">
-          <h1><span>Construction,</span><span>Renovation &amp; Interior</span><span>Solutions in Cuddalore</span></h1>
+          <h1><span>Construction, Renovation &amp;</span><span>Interior Solutions in Cuddalore</span></h1>
           <p>Structural engineering, turnkey construction, renovations, and bespoke interiors delivered with precision since 1998.</p>
         </div>
         <button class="hero-scroll-indicator" type="button" aria-label="Scroll down to explore">

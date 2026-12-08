@@ -4196,27 +4196,28 @@ div.desktop-hero-only {
 .hero-content-layer {
   position: absolute;
   z-index: 4;
-  left: clamp(24px, 7vw, 120px);
-  right: clamp(24px, 7vw, 120px);
-  bottom: clamp(130px, 19vh, 210px);
-  max-width: 1120px;
+  left: 50%;
+  bottom: clamp(112px, 15vh, 176px);
+  width: min(1500px, calc(100% - 48px));
   color: #ffffff;
   text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55);
   opacity: 0;
-  transform: translateY(18px);
+  text-align: center;
+  transform: translate(-50%, 18px);
   transition: opacity 900ms ease, transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
   pointer-events: none;
 }
 
 .hero-content-layer.hero-content-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 
 .hero-content-layer h1 {
   max-width: none;
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 4.8vw, 5.2rem);
+  font-size: clamp(2rem, 4.5vw, 4.4rem);
   line-height: 1.03;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -4230,7 +4231,7 @@ div.desktop-hero-only {
 
 .hero-content-layer p {
   max-width: 620px;
-  margin-top: 18px;
+  margin: 18px auto 0;
   font-size: clamp(0.95rem, 1.35vw, 1.18rem);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.92);
@@ -4315,10 +4316,16 @@ div.desktop-hero-only {
   }
 
   .hero-content-layer {
-    left: 20px;
-    right: 20px;
+    left: 50%;
+    right: auto;
     bottom: 92px;
+    width: calc(100% - 40px);
     max-width: none;
+    transform: translate(-50%, 18px);
+  }
+
+  .hero-content-layer.hero-content-visible {
+    transform: translate(-50%, 0);
   }
 
   .hero-content-layer h1 {
@@ -4328,7 +4335,7 @@ div.desktop-hero-only {
 
   .hero-content-layer p {
     max-width: 520px;
-    margin-top: 12px;
+    margin: 12px auto 0;
     font-size: 0.88rem;
   }
 
@@ -4494,11 +4501,7 @@ html.arc-intro-pending #cinematic-intro {
   width: clamp(82px, 11vw, 112px);
   aspect-ratio: 1;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(222, 194, 130, 0.62);
-  border-radius: 2px;
-  background: #f8f6f1;
-  box-shadow: 0 0 0 7px rgba(212, 175, 55, 0.035), 0 0 48px rgba(212, 175, 55, 0.16);
+  overflow: visible;
   opacity: 0;
   transform: translateY(10px) scale(0.94);
 }
@@ -4526,6 +4529,7 @@ html.arc-intro-pending #cinematic-intro {
   width: 72%;
   height: 72%;
   object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.22));
 }
 
 .cinematic-intro-brand h1 {
