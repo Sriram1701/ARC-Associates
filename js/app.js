@@ -394,113 +394,7 @@ class ARCApp {
             </p>
           </div>
 
-          <div class="services-modern-grid">
-            <!-- Featured Wide Card at Top: Home & Villa Interiors -->
-            <a href="#service-detail/carpentry" data-nav="service-detail" data-param="carpentry" class="service-modern-card featured-wide">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Home & Villa Interiors" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">01</span>
-                  <span class="service-card-tagline">Flagship Specialty • Turnkey Luxury Living</span>
-                </div>
-                <h3 class="service-modern-card-title" style="font-size: 1.75rem;">Home &amp; Villa Interiors</h3>
-                <div class="service-card-action">
-                  <span>Explore Full Portfolio</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="assets/construction-service.jpg" alt="Construction Services" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">02</span>
-                  <span class="service-card-tagline">Structural &amp; Turnkey Engineering</span>
-                </div>
-                <h3 class="service-modern-card-title">Turnkey Civil Construction</h3>
-                <div class="service-card-action">
-                  <span>Explore Projects</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/carpentry" data-nav="service-detail" data-param="carpentry" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Modular Kitchen" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">03</span>
-                  <span class="service-card-tagline">German Hardware &amp; Waterproof Plywood</span>
-                </div>
-                <h3 class="service-modern-card-title">Bespoke Modular Kitchens</h3>
-                <div class="service-card-action">
-                  <span>Explore Designs</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Office Interiors" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">04</span>
-                  <span class="service-card-tagline">Modern Corporate Workspaces</span>
-                </div>
-                <h3 class="service-modern-card-title">Corporate &amp; Office Interiors</h3>
-                <div class="service-card-action">
-                  <span>Explore Office</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=800&q=80" alt="Commercial Interiors" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">05</span>
-                  <span class="service-card-tagline">High-Traffic Retail &amp; Showrooms</span>
-                </div>
-                <h3 class="service-modern-card-title">Commercial Architecture &amp; Interiors</h3>
-                <div class="service-card-action">
-                  <span>Explore Commercial</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/renovations" data-nav="service-detail" data-param="renovations" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Renovation Services" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">06</span>
-                  <span class="service-card-tagline">Structural Strengthening &amp; Remodeling</span>
-                </div>
-                <h3 class="service-modern-card-title">Home &amp; Villa Renovations</h3>
-                <div class="service-card-action">
-                  <span>Explore Renovations</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-
-            <a href="#service-detail/electrical" data-nav="service-detail" data-param="electrical" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="False Ceiling & Lighting" class="service-modern-card-img" loading="lazy" />
-              <div class="service-modern-card-overlay">
-                <div class="service-card-meta">
-                  <span class="service-card-num">07</span>
-                  <span class="service-card-tagline">Acoustic Gypsum &amp; Ambient LED Profiles</span>
-                </div>
-                <h3 class="service-modern-card-title">Architectural Ceilings &amp; Lighting</h3>
-                <div class="service-card-action">
-                  <span>Explore Lighting</span>
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-              </div>
-            </a>
-          </div>
+          ${this.renderServiceClassificationGrid()}
         </div>
       </section>
 
@@ -1143,6 +1037,58 @@ class ARCApp {
   }
 
   /* ==========================================================================
+     SERVICE CLASSIFICATIONS
+     ========================================================================== */
+  renderServiceClassificationGrid() {
+    const classifications = [
+      {
+        title: 'Architecture',
+        description: 'Architectural planning and 3D elevations for residential and commercial spaces.',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+        service: 'houses-and-offices'
+      },
+      {
+        title: 'Interior & Exterior Design',
+        description: 'Interior layouts, custom woodwork, finishes, and building facade details.',
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+        service: 'renovations'
+      },
+      {
+        title: 'Landscape Architecture',
+        description: 'Outdoor spaces and landscape features planned to complement the building.',
+        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+        service: 'flooring'
+      },
+      {
+        title: 'Retail Design',
+        description: 'Retail and commercial spaces designed for customer flow and daily operations.',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
+        service: 'houses-and-offices'
+      },
+      {
+        title: 'Construction',
+        description: 'Turnkey residential and commercial construction, from planning through finishing.',
+        image: 'assets/construction-service.jpg',
+        service: 'houses-and-offices'
+      }
+    ];
+
+    return `
+      <div class="service-classification-grid">
+        ${classifications.map(item => `
+          <a href="#service-detail/${item.service}" data-nav="service-detail" data-param="${item.service}" class="service-classification-card">
+            <div class="service-classification-image-wrap">
+              <img src="${item.image}" alt="${item.title}" class="service-classification-image" loading="lazy" />
+            </div>
+            <h3 class="service-classification-title">${item.title}</h3>
+            <p class="service-classification-description">${item.description}</p>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
      SERVICES HUB VIEW
      ========================================================================== */
   renderServicesHub() {
@@ -1159,64 +1105,7 @@ class ARCApp {
 
       <section class="section">
         <div class="container">
-          <div class="services-modern-grid">
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="assets/construction-service.jpg" alt="Construction Services" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Turnkey Building</span>
-                <h3 class="service-modern-card-title">Construction Services</h3>
-              </div>
-            </a>
-
-            <a href="#service-detail/carpentry" data-nav="service-detail" data-param="carpentry" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Modular Kitchen" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Bespoke Woodwork</span>
-                <h3 class="service-modern-card-title">Modular Kitchen</h3>
-              </div>
-            </a>
-
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Office Interiors" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Corporate</span>
-                <h3 class="service-modern-card-title">Office Interiors</h3>
-              </div>
-            </a>
-
-            <a href="#service-detail/houses-and-offices" data-nav="service-detail" data-param="houses-and-offices" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=800&q=80" alt="Commercial Interiors" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Retail & Complex</span>
-                <h3 class="service-modern-card-title">Commercial Interiors</h3>
-              </div>
-            </a>
-
-            <a href="#service-detail/renovations" data-nav="service-detail" data-param="renovations" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Renovation Services" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">10-Yr Waterproofing</span>
-                <h3 class="service-modern-card-title">Renovation Services</h3>
-              </div>
-            </a>
-
-            <a href="#service-detail/electrical" data-nav="service-detail" data-param="electrical" class="service-modern-card">
-              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="False Ceiling" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Lighting & Power</span>
-                <h3 class="service-modern-card-title">False Ceiling & Lighting</h3>
-              </div>
-            </a>
-
-            <!-- Featured Wide Card at Bottom -->
-            <a href="#service-detail/carpentry" data-nav="service-detail" data-param="carpentry" class="service-modern-card featured-wide">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Home Interiors" class="service-modern-card-img" />
-              <div class="service-modern-card-overlay">
-                <span class="service-modern-card-badge">Luxury Craftsmanship</span>
-                <h3 class="service-modern-card-title" style="font-size: 1.6rem;">Home & Villa Interiors</h3>
-              </div>
-            </a>
-          </div>
+          ${this.renderServiceClassificationGrid()}
         </div>
       </section>
     `;
