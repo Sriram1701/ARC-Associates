@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script>
+    (function () {
+      var isHomeRoute = !window.location.hash || window.location.hash === '#home';
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!isHomeRoute || reducedMotion) return;
+
+      try {
+        if (window.sessionStorage.getItem('arc-cinematic-intro-played') === '1') return;
+        window.sessionStorage.setItem('arc-cinematic-intro-played', '1');
+        document.documentElement.classList.add('arc-intro-pending');
+      } catch (error) {
+        console.warn('Cinematic intro skipped because session storage is unavailable.', error);
+        return;
+      }
+
+      window.setTimeout(function () {
+        if (!document.documentElement.classList.contains('arc-intro-running')) {
+          document.documentElement.classList.remove('arc-intro-pending');
+        }
+      }, 11000);
+    })();
+  </script>
   
   <!-- Primary SEO Meta Tags -->
   <title>ARC Associates | Leading Construction, Architecture & Renovation Company Cuddalore</title>
@@ -97,11 +120,53 @@
   <link rel="apple-touch-icon" href="assets/logo.png" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=20261208" />
+  <link rel="stylesheet" href="styles/main.css?v=20261208.2" />
 </head>
 <body>
 
-
+  <!-- Session-only cinematic opening; normal page content remains ready underneath. -->
+  <div id="cinematic-intro" class="cinematic-intro" role="dialog" aria-modal="true" aria-label="ARC Associates cinematic introduction">
+    <div class="cinematic-intro-shade" aria-hidden="true"></div>
+    <div class="cinematic-intro-scenes" aria-live="off">
+      <section class="cinematic-intro-scene is-current" data-intro-scene>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" alt="" fetchpriority="high" decoding="async" />
+        <div class="cinematic-intro-caption">
+          <span>ARC ASSOCIATES</span>
+          <h2>Architecture &amp; Engineering</h2>
+        </div>
+      </section>
+      <section class="cinematic-intro-scene" data-intro-scene>
+        <img data-src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80" alt="" loading="lazy" decoding="async" />
+        <div class="cinematic-intro-caption">
+          <span>STRUCTURAL PRECISION</span>
+          <h2>Structural Engineering</h2>
+        </div>
+      </section>
+      <section class="cinematic-intro-scene" data-intro-scene>
+        <img data-src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1920&q=80" alt="" loading="lazy" decoding="async" />
+        <div class="cinematic-intro-caption">
+          <span>INTERIOR DESIGN</span>
+          <h2>Crafted Spaces</h2>
+        </div>
+      </section>
+      <section class="cinematic-intro-scene" data-intro-scene>
+        <img data-src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80" alt="" loading="lazy" decoding="async" />
+        <div class="cinematic-intro-caption">
+          <span>DETAIL, MATERIAL, LIGHT</span>
+          <h2>Made to Feel Like Home</h2>
+        </div>
+      </section>
+      <section class="cinematic-intro-brand" aria-label="ARC Associates logo reveal">
+        <div class="cinematic-intro-crest">
+          <img src="assets/logo.png" alt="ARC Associates logo" width="72" height="72" />
+        </div>
+        <h1>ARC ASSOCIATES</h1>
+      </section>
+    </div>
+    <button class="cinematic-intro-skip" type="button" aria-label="Skip cinematic introduction">
+      Skip Intro <span aria-hidden="true">↗</span>
+    </button>
+  </div>
 
   <!-- Top Luxury Scroll Reading Progress Indicator -->
   <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
@@ -283,6 +348,6 @@
   <!-- SCRIPTS -->
   <script src="js/data.js"></script>
   <script src="js/admin.js"></script>
-  <script src="js/app.js?v=20261208.1"></script>
+  <script src="js/app.js?v=20261208.2"></script>
 </body>
 </html>

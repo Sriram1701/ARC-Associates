@@ -2245,7 +2245,160 @@ class ARCApp {
   }
 }
 
+class ARCCinematicIntro {
+  constructor() {
+    this.root = document.getElementById('cinematic-intro');
+    this.scenes = this.root ? Array.from(this.root.querySelectorAll('[data-intro-scene]')) : [];
+    this.brandScene = this.root ? this.root.querySelector('.cinematic-intro-brand') : null;
+    this.skipButton = this.root ? this.root.querySelector('.cinematic-intro-skip') : null;
+    this.timers = [];
+    this.imageTimers = [];
+    this.sceneLoads = new Map();
+    this.inertTargets = [];
+    this.finished = false;
+    this.sceneDuration = 1550;
+
+    if (!this.root || !this.scenes.length || !this.brandScene || !this.skipButton) {
+      document.documentElement.classList.remove('arc-intro-pending');
+      return;
+    }
+
+    this.previousFocus = document.activeElement;
+    this.inertTargets = Array.from(document.body.children)
+      .filter(element => element !== this.root)
+      .map(element => ({ element, wasInert: element.inert }));
+    this.inertTargets.forEach(({ element }) => {
+      element.inert = true;
+    });
+
+    this.skipButton.addEventListener('click', () => this.finish(true));
+    this.handleKeydown = (event) => {
+      if (event.key === 'Escape') this.finish(true);
+    };
+    document.addEventListener('keydown', this.handleKeydown);
+
+    document.documentElement.classList.add('arc-intro-running', 'arc-intro-active');
+    document.body.classList.add('arc-intro-active');
+    this.root.classList.add('is-visible');
+    this.skipButton.focus();
+    this.playScene(0);
+  }
+
+  schedule(callback, delay) {
+    const timer = window.setTimeout(() => {
+      this.timers = this.timers.filter(activeTimer => activeTimer !== timer);
+      callback();
+    }, delay);
+    this.timers.push(timer);
+  }
+
+  loadScene(index) {
+    if (this.sceneLoads.has(index)) return this.sceneLoads.get(index);
+
+    const image = this.scenes[index].querySelector('img');
+    const loadPromise = new Promise((resolve) => {
+      let settled = false;
+      const timeout = window.setTimeout(() => complete(false), 1600);
+      this.imageTimers.push(timeout);
+
+      const complete = (loaded) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        image.removeEventListener('load', handleLoad);
+        image.removeEventListener('error', handleError);
+        if (loaded) image.dataset.loaded = 'true';
+        resolve(loaded);
+      };
+      const handleLoad = () => complete(image.naturalWidth > 0);
+      const handleError = () => complete(false);
+
+      if (image.getAttribute('src') && image.complete) {
+        complete(image.naturalWidth > 0);
+        return;
+      }
+
+      image.addEventListener('load', handleLoad);
+      image.addEventListener('error', handleError);
+      image.loading = 'eager';
+      if (!image.getAttribute('src')) image.src = image.dataset.src;
+    });
+
+    this.sceneLoads.set(index, loadPromise);
+    return loadPromise;
+  }
+
+  playScene(index) {
+    if (this.finished) return;
+
+    this.loadScene(index).then((loaded) => {
+      if (this.finished) return;
+      if (!loaded) {
+        this.finish(true);
+        return;
+      }
+
+      this.scenes.forEach((scene, sceneIndex) => {
+        scene.classList.toggle('is-current', sceneIndex === index);
+      });
+
+      if (index < this.scenes.length - 1) {
+        this.loadScene(index + 1).then((nextLoaded) => {
+          if (!nextLoaded) this.finish(true);
+        });
+        this.schedule(() => this.playScene(index + 1), this.sceneDuration);
+        return;
+      }
+
+      this.schedule(() => {
+        if (this.finished) return;
+        this.brandScene.classList.add('is-current');
+        this.schedule(() => this.finish(false), 1850);
+      }, this.sceneDuration);
+    });
+  }
+
+  finish(skipped) {
+    if (this.finished) return;
+    this.finished = true;
+    this.timers.forEach(window.clearTimeout);
+    this.imageTimers.forEach(window.clearTimeout);
+    this.timers = [];
+    this.imageTimers = [];
+    document.removeEventListener('keydown', this.handleKeydown);
+
+    this.root.classList.remove('is-visible');
+    this.root.classList.add('is-leaving');
+    if (skipped) this.root.classList.add('is-skipping');
+    document.body.classList.remove('arc-intro-active');
+    document.documentElement.classList.remove('arc-intro-active', 'arc-intro-running');
+    this.inertTargets.forEach(({ element, wasInert }) => {
+      element.inert = wasInert;
+    });
+
+    const transitionTime = skipped ? 240 : 850;
+    window.setTimeout(() => {
+      this.root.classList.remove('is-leaving', 'is-skipping');
+      document.documentElement.classList.remove('arc-intro-pending');
+
+      const focusTarget = this.previousFocus && this.previousFocus !== document.body && document.contains(this.previousFocus)
+        ? this.previousFocus
+        : document.querySelector('.main-header .brand-logo');
+      if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
+    }, transitionTime);
+  }
+}
+
 // Instantiate on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
   window.ARC_APP = new ARCApp();
+  if (document.documentElement.classList.contains('arc-intro-pending')) {
+    try {
+      window.ARC_INTRO = new ARCCinematicIntro();
+    } catch (error) {
+      console.error('Cinematic intro failed; showing the website without it.', error);
+      document.documentElement.classList.remove('arc-intro-pending', 'arc-intro-running', 'arc-intro-active');
+      document.body.classList.remove('arc-intro-active');
+    }
+  }
 });
