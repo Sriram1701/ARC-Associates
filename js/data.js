@@ -48,6 +48,14 @@ const ARC_DATA = {
     }
   ],
 
+  teamSamples: [
+    { name: "Arun Kumar", role: "Architect", image: "assets/team/team-arun-kumar.jpg" },
+    { name: "Praveen Raj", role: "Civil Engineer", image: "assets/team/team-praveen-raj.jpg" },
+    { name: "Karthik S", role: "Electrical Engineer", image: "assets/team/team-karthik-s.jpg" },
+    { name: "Manoj Kumar", role: "Site Supervisor", image: "assets/team/team-manoj-kumar.jpg" },
+    { name: "Deepak R", role: "Interior Designer", image: "assets/team/team-deepak-r.jpg" }
+  ],
+
   services: [
     {
       id: "houses-and-offices",

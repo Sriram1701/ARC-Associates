@@ -315,6 +315,7 @@ class ARCApp {
      ========================================================================== */
   renderHome() {
     const d = window.ARC_DATA;
+    const founder = d.promoters[0];
     const services = d.services;
     const allProjects = window.ARC_ADMIN.getAllProjects().slice(0, 6);
 
@@ -372,12 +373,33 @@ class ARCApp {
         </div>
         <div class="hero-content-layer">
           <h1><span>Construction, Renovation &amp;</span><span>Interior Solutions in Cuddalore</span></h1>
-          <p>Structural engineering, turnkey construction, renovations, and bespoke interiors delivered with precision since 1998.</p>
         </div>
         <button class="hero-scroll-indicator" type="button" aria-label="Scroll down to explore">
           <span class="hero-scroll-mouse" aria-hidden="true"><span></span></span>
           <span>Scroll Down</span>
         </button>
+      </section>
+
+      <section class="home-founder-section" id="home-founder" aria-labelledby="home-founder-title">
+        <div class="container home-founder-layout">
+          <div class="home-founder-portrait">
+            <img src="${founder.image}" alt="Illustrative stock portrait; not a verified photo of ${founder.name}" loading="lazy" decoding="async" />
+            <span class="home-founder-portrait-note">Illustrative portrait</span>
+          </div>
+          <div class="home-founder-content">
+            <span class="home-founder-kicker">Meet Our Founder</span>
+            <h2 id="home-founder-title">${founder.name}</h2>
+            <p class="home-founder-role">${founder.role}</p>
+            <p class="home-founder-bio">${founder.bio}</p>
+            <div class="home-founder-specialization">
+              <span class="home-founder-detail-label">${founder.experience}</span>
+              <p><strong>Specialization</strong>${founder.specialization}</p>
+            </div>
+            <a href="#about" data-nav="about" class="btn btn-primary home-founder-cta">
+              About Us <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- MATERIALS & HARDWARE WE USE (TOP RUNNING MARQUEE) -->
@@ -705,7 +727,7 @@ class ARCApp {
   initHeroScrollIndicator() {
     const hero = document.querySelector('.hero-section');
     const indicator = document.querySelector('.hero-scroll-indicator');
-    const nextSection = document.getElementById('home-content');
+    const nextSection = document.getElementById('home-founder') || document.getElementById('home-content');
     if (!hero || !indicator || !nextSection) return;
 
     indicator.addEventListener('click', () => {
@@ -1004,33 +1026,62 @@ class ARCApp {
             </div>
           </div>
 
-          <!-- Promoters / Leadership Bio Cards -->
-          <div class="section-header" style="margin-top: 70px;">
-            <div class="badge badge-gold">Leadership & Promoters</div>
-            <h2 class="section-title">Promoted by Experienced Professionals</h2>
-            <p class="section-subtitle">
-              Meet the structural engineers and architects steering ARC Associates with decades of hands-on expertise.
-            </p>
-          </div>
+          <section class="about-leadership" aria-labelledby="about-leadership-title">
+            <div class="about-section-heading">
+              <div class="badge badge-gold">Leadership & Promoters</div>
+              <h2 id="about-leadership-title" class="section-title">Founder & Co-Founder</h2>
+              <p class="section-subtitle">
+                Meet the structural engineering and architecture leaders guiding ARC Associates.
+              </p>
+            </div>
 
-          <div class="promoters-grid">
-            ${d.promoters.map(p => `
-              <div class="promoter-card">
-                <img src="${p.image}" alt="${p.name}" class="promoter-avatar" />
-                <div class="promoter-info">
-                  <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--primary);">${p.name}</h3>
-                  <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin: 4px 0 2px;">${p.role}</div>
-                  <div style="font-size: 0.78rem; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; padding: 3px 10px; border-radius: var(--radius-full); font-weight: 700; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 4px;">
-                    <i class="fas fa-certificate" style="font-size: 0.7rem; color: #d97706;"></i> ${p.experience}
+            <div class="about-leadership-grid">
+              ${d.promoters.slice(0, 2).map((p, index) => `
+                <article class="about-leadership-card">
+                  <div class="about-leadership-image">
+                    <img src="${p.image}" alt="Portrait of ${p.name}" loading="lazy" decoding="async" />
                   </div>
-                  <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;">${p.bio}</p>
-                  <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-main); background: var(--bg-surface); padding: 6px 12px; border-radius: 6px;">
-                    <strong>Specialization:</strong> ${p.specialization}
+                  <div class="about-leadership-content">
+                    <span class="about-leadership-label">${index === 0 ? 'Founder' : 'Co-Founder'}</span>
+                    <h3 class="about-leadership-name">${p.name}</h3>
+                    <p class="about-leadership-designation">${p.role}</p>
+                    <span class="about-leadership-experience">${p.experience}</span>
+                    <p class="about-leadership-bio">${p.bio}</p>
+                    <p class="about-leadership-specialization">
+                      <strong>Specialization:</strong> ${p.specialization}
+                    </p>
                   </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="about-team-section" aria-labelledby="about-team-title">
+            <div class="about-section-heading about-team-heading">
+              <div class="badge badge-blue">Our People</div>
+              <h2 id="about-team-title" class="section-title">OUR PROFESSIONAL TEAM</h2>
+              <p class="section-subtitle">
+                Skilled professionals working together to deliver quality construction, engineering and design solutions.
+              </p>
+              <p class="about-team-disclaimer">
+                Sample profiles for layout demonstration only. These names and stock portraits are not verified ARC Associates employees.
+              </p>
+            </div>
+
+            <div class="about-team-grid">
+              ${d.teamSamples.slice(0, 5).map(profile => `
+                <article class="about-team-card">
+                  <div class="about-team-image">
+                    <img src="${profile.image}" alt="Illustrative stock portrait for ${profile.name}, sample ${profile.role} profile" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="about-team-content">
+                    <h3>${profile.name}</h3>
+                    <p>${profile.role}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
         </div>
       </section>
     `;
@@ -1088,6 +1139,23 @@ class ARCApp {
     `;
   }
 
+  renderServiceDirectoryGrid() {
+    return `
+      <div class="service-directory-grid">
+        ${window.ARC_DATA.services.map(service => `
+          <a href="#service-detail/${service.id}" data-nav="service-detail" data-param="${service.id}" class="service-classification-card service-directory-card">
+            <div class="service-classification-image-wrap">
+              <img src="${service.heroImg}" alt="" class="service-classification-image" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="service-classification-title">${service.title}</h3>
+            <p class="service-classification-description">${service.shortDesc}</p>
+            <span class="service-directory-link">Explore service <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
   /* ==========================================================================
      SERVICES HUB VIEW
      ========================================================================== */
@@ -1106,6 +1174,14 @@ class ARCApp {
       <section class="section">
         <div class="container">
           ${this.renderServiceClassificationGrid()}
+          <div class="section-header service-directory-heading">
+            <div class="badge badge-gold">Our Service Divisions</div>
+            <h2 class="section-title">Explore Our Services</h2>
+            <p class="section-subtitle">
+              Explore our specialist services, from construction and renovation to electrical, plumbing, carpentry, and flooring.
+            </p>
+          </div>
+          ${this.renderServiceDirectoryGrid()}
         </div>
       </section>
     `;
