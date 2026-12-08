@@ -368,7 +368,7 @@ const ARC_DATA = {
       rating: 5,
       date: "2 weeks ago",
       text: "ARC Associates built our 3-BHK house in Cuddalore from blueprint to final key handover. Er. Ramanathan and his team maintained total transparency in cement, steel quality, and daily updates. Delivered 2 weeks ahead of schedule!",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r2",
@@ -377,7 +377,7 @@ const ARC_DATA = {
       rating: 5,
       date: "3 weeks ago",
       text: "We completely renovated our medical clinic space. ARC Associates handled the civil alterations, electrical rewiring, plumbing, and modern false ceilings with zero leakage. Extremely professional workmanship!",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r3",
@@ -386,7 +386,7 @@ const ARC_DATA = {
       rating: 5,
       date: "1 month ago",
       text: "Their carpentry team did an amazing modular kitchen and wardrobe work in our villa. The marine wood quality and German fittings are top notch. Cost is very reasonable compared to Chennai contractors.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r4",
@@ -395,7 +395,7 @@ const ARC_DATA = {
       rating: 5,
       date: "1 month ago",
       text: "ARC Associates has been our trusted construction partner since 2005. Over the last 20 years they have built our factory sheds, commercial shops, and residential apartments with rock solid engineering.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r5",
@@ -404,7 +404,7 @@ const ARC_DATA = {
       rating: 5,
       date: "2 months ago",
       text: "The 3D architectural plan and elevation design by Mrs. Chitra turned out exactly as rendered in the 3D model! Soil testing, foundation depth, and column casting were executed with extreme precision.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r6",
@@ -413,7 +413,7 @@ const ARC_DATA = {
       rating: 5,
       date: "2 months ago",
       text: "Our 45-year-old ancestral home was suffering from heavy roof leakage and damp walls. ARC structural team retrofitted the beams, applied polymer waterproofing, and gave our home a stunning modern luxury facelift.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r7",
@@ -422,7 +422,7 @@ const ARC_DATA = {
       rating: 5,
       date: "3 months ago",
       text: "As an engineer myself, I appreciate ARC Associates' strict adherence to IS codes and curing times. Their plumbing hydrostatic pressure testing and electrical load calculations are standard-setting.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r8",
@@ -431,7 +431,7 @@ const ARC_DATA = {
       rating: 5,
       date: "3 months ago",
       text: "Constructed a 3-storey commercial plaza with ARC Associates. DTCP building plan sanctions, structural stability approvals, and stage-by-stage billing made the whole process smooth and stress-free.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r9",
@@ -440,7 +440,7 @@ const ARC_DATA = {
       rating: 5,
       date: "4 months ago",
       text: "The Italian marble laying and custom carved teak wood main door are the talk of our neighborhood! Their master carpenters and tiling masons take immense pride in their craft.",
-      verified: true
+      source: "ARC Client"
     },
     {
       id: "r10",
@@ -449,7 +449,7 @@ const ARC_DATA = {
       rating: 5,
       date: "5 months ago",
       text: "100% satisfied with ARC Associates. No hidden costs, genuine Ramco 53-grade cement and branded Fe550D steel used throughout. Best construction company in Cuddalore by far!",
-      verified: true
+      source: "ARC Client"
     }
   ],
 
@@ -498,7 +498,7 @@ const ARC_DATA = {
     },
     {
       q: "How can I get an initial estimate for my plot?",
-      a: "You can use our online Cost Estimator on this website, call us directly at 04142-293270 / +91 93823 12700, or send us your plot dimensions and requirements via WhatsApp."
+      a: "You can book a free site consultation directly through our website, call us at 04142-293270 / +91 93823 12700, or send us your plot dimensions and requirements via WhatsApp."
     }
   ]
 };

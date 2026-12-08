@@ -147,8 +147,6 @@ class ARCApp {
       .about-image-stack, 
       .about-snapshot-content, 
       .google-reviews-header-card, 
-      .materials-strip-inner,
-      .cost-wizard-card,
       .contact-card,
       .article-card
     `);
@@ -253,9 +251,6 @@ class ARCApp {
       case 'realizations':
         this.renderProjects(param);
         break;
-      case 'cost-estimator':
-        this.renderCostEstimator();
-        break;
       case 'reviews':
         this.renderReviews();
         break;
@@ -340,6 +335,10 @@ class ARCApp {
           <div class="hero-media-layer" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80');"></div>
           <div class="hero-media-overlay"></div>
         </div>
+        <div class="hero-content-layer">
+          <h1>Construction, Renovation &amp; Interior Solutions in Cuddalore</h1>
+          <p>Structural engineering, turnkey construction, renovations, and bespoke interiors delivered with precision since 1998.</p>
+        </div>
         <button class="hero-scroll-indicator" type="button" aria-label="Scroll down to explore">
           <span class="hero-scroll-mouse" aria-hidden="true"><span></span></span>
           <span>Scroll Down</span>
@@ -347,7 +346,8 @@ class ARCApp {
       </section>
 
       <!-- MATERIALS & HARDWARE WE USE (TOP RUNNING MARQUEE) -->
-      \n
+      ${this.generateMaterialsMarqueeHtml('PREMIUM MATERIALS &amp; CERTIFIED HARDWARE WE USE')}
+
       <!-- Services Section (Matching Reference Style: Dark Gradient Overlay Cards) -->
       <section class="section" id="home-content">
         <div class="container">
@@ -628,25 +628,25 @@ class ARCApp {
         </div>
       </section>
 
-      <!-- Google Reviews Running Slider Strip -->
+      <!-- Client Testimonials Running Slider Strip -->
       <section class="section section-alt" style="overflow: hidden;">
         <div class="container">
           <div class="google-reviews-header-card">
             <div class="google-score-box">
-              <i class="fab fa-google google-icon-large"></i>
+              <i class="fas fa-star google-icon-large"></i>
               <div class="google-score-details">
                 <div class="google-score-heading-row">
-                  <strong class="google-score-text">4.9 / 5.0 Google Rating</strong>
+                  <strong class="google-score-text">ARC Client Testimonials</strong>
                   <div class="google-stars">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                   </div>
                 </div>
-                <p class="google-score-sub">Backed by 140+ Verified Homeowners &amp; Commercial Clients across Cuddalore &amp; Tamil Nadu</p>
+                <p class="google-score-sub">Feedback shared by homeowners and commercial clients across Cuddalore &amp; Tamil Nadu</p>
               </div>
             </div>
             <div class="google-header-actions">
               <a href="#reviews" data-nav="reviews" class="btn btn-sm btn-primary">
-                <i class="fas fa-pen"></i> Read All Verified Reviews
+                <i class="fas fa-pen"></i> Read All Testimonials
               </a>
             </div>
           </div>
@@ -660,19 +660,19 @@ class ARCApp {
         </div>
       </section>
 
-      <!-- Quick Estimation CTA Banner -->
+      <!-- Consultation & Site Survey CTA Banner -->
       <section class="section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #ffffff;">
         <div class="container" style="text-align: center; max-width: 800px;">
-          <div class="badge badge-gold" style="margin-bottom: 12px;">Instant Construction Estimator</div>
+          <div class="badge badge-gold" style="margin-bottom: 12px;">Expert Consultation &amp; Site Visit</div>
           <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 16px;">Planning to Build or Renovate in Cuddalore?</h2>
           <p style="color: var(--text-light); font-size: 1.05rem; line-height: 1.7; margin-bottom: 28px;">
-            Get a precise, itemized construction and luxury interior cost estimate in under 60 seconds — tailored to your exact plot size, soil condition, and preferred finish tier.
+            Schedule a complimentary structural consultation and on-site engineering evaluation with Er. A. Ramanathan &amp; Mrs. R. Chitra. Get expert recommendations tailored to your plot, soil condition, and architecture vision.
           </p>
           <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <a href="#cost-estimator" data-nav="cost-estimator" class="btn btn-gold">
-              <i class="fas fa-calculator"></i> Launch Cost Calculator (BOQ)
+            <a href="#contact" data-nav="contact" class="btn btn-gold">
+              <i class="fas fa-calendar-check"></i> Book Free Consultation
             </a>
-            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20would%20like%20to%20discuss%20a%20construction%20project." target="_blank" class="btn btn-outline-light">
+            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20would%20like%20to%20discuss%20a%20construction%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
               <i class="fab fa-whatsapp"></i> Chat on WhatsApp
             </a>
           </div>
@@ -836,7 +836,7 @@ class ARCApp {
           Thank you <strong>${name}</strong>. Er. Ramanathan &amp; ARC Associates architecture team will call you within 20 minutes for your <strong>${homeType}</strong> project in <strong>${locality}</strong>.
         </p>
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-          <a href="https://wa.me/919382312700?text=${msg}" target="_blank" class="btn btn-gold" style="font-weight: 700;">
+          <a href="https://wa.me/919382312700?text=${msg}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-weight: 700;">
             <i class="fab fa-whatsapp"></i> Chat Now on WhatsApp
           </a>
           <button onclick="window.ARC_APP.closeModal()" class="btn btn-secondary">
@@ -1194,7 +1194,7 @@ class ARCApp {
                 <a href="#contact" data-nav="contact" class="btn btn-gold">
                   <i class="fas fa-envelope"></i> Request Service Quote
                 </a>
-                <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20need%20details%20about%20${encodeURIComponent(service.title)}" target="_blank" class="btn btn-outline-light">
+                <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20need%20details%20about%20${encodeURIComponent(service.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
                   <i class="fab fa-whatsapp"></i> WhatsApp Direct
                 </a>
               </div>
@@ -1235,11 +1235,11 @@ class ARCApp {
                   <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">*Final rate depends on material specifications, floor plan, and site survey.</p>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
-                  <a href="#cost-estimator" data-nav="cost-estimator" class="btn btn-primary" style="width: 100%;">
-                    <i class="fas fa-calculator"></i> Calculate Detailed Project Cost
-                  </a>
-                  <a href="#contact" data-nav="contact" class="btn btn-secondary" style="width: 100%;">
+                  <a href="#contact" data-nav="contact" class="btn btn-primary" style="width: 100%;">
                     <i class="fas fa-calendar-check"></i> Book Free Site Inspection
+                  </a>
+                  <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20am%20interested%20in%20your%20${encodeURIComponent(service.title)}%20service." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Chat with Lead Engineer
                   </a>
                 </div>
               </div>
@@ -1418,7 +1418,7 @@ class ARCApp {
             ${project.features.map(f => `<span class="tag-pill" style="font-size: 0.85rem; padding: 6px 12px;">${f}</span>`).join('')}
           </div>
           <div style="display: flex; gap: 12px;">
-            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20am%20interested%20in%20a%20similar%20project%20like%20${encodeURIComponent(project.title)}" target="_blank" class="btn btn-gold" style="flex: 1;">
+            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20am%20interested%20in%20a%20similar%20project%20like%20${encodeURIComponent(project.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="flex: 1;">
               <i class="fab fa-whatsapp"></i> Inquire About Similar Project
             </a>
           </div>
@@ -1440,7 +1440,7 @@ class ARCApp {
           </div>
           <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 16px;">${title}</h2>
           <div style="display: flex; gap: 12px;">
-            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20would%20like%20to%20inquire%20about%20a%20project%20design%20similar%20to%20${encodeURIComponent(title)}" target="_blank" class="btn btn-gold" style="flex: 1;">
+            <a href="https://wa.me/919382312700?text=Hello%20ARC%20Associates,%20I%20would%20like%20to%20inquire%20about%20a%20project%20design%20similar%20to%20${encodeURIComponent(title)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="flex: 1;">
               <i class="fab fa-whatsapp"></i> Inquire About This Project
             </a>
           </div>
@@ -1487,155 +1487,125 @@ class ARCApp {
   }
 
   /* ==========================================================================
-     COST ESTIMATOR CALCULATOR
-     ========================================================================== */
-  renderCostEstimator() {
-    this.viewContainer.innerHTML = `
-      <section class="section" style="background: var(--primary-dark); color: #ffffff; padding: 60px 0;">
-        <div class="container">
-          <div class="badge badge-gold">Interactive Calculator</div>
-          <h1 style="font-size: 2.8rem; font-weight: 800; margin-top: 10px;">Construction Cost Estimator</h1>
-          <p style="color: var(--text-light); max-width: 650px; margin-top: 10px; font-size: 1.1rem;">
-            Calculate realistic turnkey construction budgets for your plot in Cuddalore based on live 2024 material and labor costs.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="estimator-card">
-            <!-- Inputs -->
-            <div>
-              <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">
-                Specify Your Building Requirements
-              </h3>
-
-              <div class="estimator-form-group">
-                <label class="estimator-label">Type of Construction</label>
-                <select id="est-type" class="estimator-select">
-                  <option value="residential_villa" data-rate="1950">Independent Residential Villa (₹ 1,950/sq.ft)</option>
-                  <option value="residential_apt" data-rate="1850">Residential Duplex / Apartment (₹ 1,850/sq.ft)</option>
-                  <option value="commercial_plaza" data-rate="2100">Commercial Complex / Office Space (₹ 2,100/sq.ft)</option>
-                  <option value="renovation_civil" data-rate="1100">Full Home Renovation & Remodel (₹ 1,100/sq.ft)</option>
-                </select>
-              </div>
-
-              <div class="estimator-form-group">
-                <label class="estimator-label">Total Built-Up Area (in Sq. Feet)</label>
-                <input type="number" id="est-area" class="estimator-input" value="1800" min="500" max="50000" step="50" />
-              </div>
-
-              <div class="estimator-form-group">
-                <label class="estimator-label">Material & Finishing Quality Tier</label>
-                <select id="est-tier" class="estimator-select">
-                  <option value="1.0" selected>Standard Premium (Ramco Cement, Fe550D Steel, Jaquar, Asian Paints)</option>
-                  <option value="1.2">Luxury Class (Italian Marble, Teak Joinery, Kohler, Smart Automation) [+20%]</option>
-                  <option value="0.9">Budget Functional (Branded Standard Materials) [-10%]</option>
-                </select>
-              </div>
-
-              <div class="estimator-form-group">
-                <label class="estimator-label">Number of Floors</label>
-                <select id="est-floors" class="estimator-select">
-                  <option value="1">Ground Floor Only (G)</option>
-                  <option value="2" selected>Ground + 1 Floor (G + 1)</option>
-                  <option value="3">Ground + 2 Floors (G + 2)</option>
-                  <option value="4">Ground + 3 Floors (G + 3)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Calculated Output Card -->
-            <div class="estimator-result-card">
-              <div>
-                <div class="result-heading">Estimated Total Budget</div>
-                <div id="est-total-cost" class="result-value">₹ 35,10,000</div>
-                <div style="font-size: 0.85rem; color: var(--accent-light); margin-bottom: 16px;">
-                  Rate: <strong id="est-effective-rate" style="color: #ffffff;">₹ 1,950</strong> / sq.ft
-                </div>
-
-                <ul class="result-breakdown">
-                  <li><span>Steel & Cement Structure:</span> <span id="est-structure-cost">₹ 17,55,000</span></li>
-                  <li><span>Plumbing & Electrical (MEP):</span> <span id="est-mep-cost">₹ 5,26,500</span></li>
-                  <li><span>Flooring & Tiling:</span> <span id="est-flooring-cost">₹ 4,56,300</span></li>
-                  <li><span>Carpentry & Painting:</span> <span id="est-finishes-cost">₹ 7,72,200</span></li>
-                  <li><span>Estimated Completion Time:</span> <span id="est-duration">6 - 8 Months</span></li>
-                </ul>
-              </div>
-
-              <div>
-                <a id="est-whatsapp-btn" href="#" target="_blank" class="btn btn-gold" style="width: 100%; margin-bottom: 10px;">
-                  <i class="fab fa-whatsapp"></i> Send Estimate to WhatsApp
-                </a>
-                <a href="#contact" data-nav="contact" class="btn btn-outline-light" style="width: 100%;">
-                  Book Site Survey for Formal Quote
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-
-    this.initEstimatorLogic();
-  }
-
-  initEstimatorLogic() {
-    const typeEl = document.getElementById('est-type');
-    const areaEl = document.getElementById('est-area');
-    const tierEl = document.getElementById('est-tier');
-    const totalCostEl = document.getElementById('est-total-cost');
-    const rateEl = document.getElementById('est-effective-rate');
-    const structEl = document.getElementById('est-structure-cost');
-    const mepEl = document.getElementById('est-mep-cost');
-    const floorEl = document.getElementById('est-flooring-cost');
-    const finishEl = document.getElementById('est-finishes-cost');
-    const durationEl = document.getElementById('est-duration');
-    const whatsappBtn = document.getElementById('est-whatsapp-btn');
-
-    const calculate = () => {
-      const selectedOption = typeEl.options[typeEl.selectedIndex];
-      const baseRate = parseFloat(selectedOption.getAttribute('data-rate')) || 1950;
-      const area = parseFloat(areaEl.value) || 1500;
-      const tierMult = parseFloat(tierEl.value) || 1.0;
-
-      const effectiveRate = Math.round(baseRate * tierMult);
-      const totalCost = effectiveRate * area;
-
-      const structCost = Math.round(totalCost * 0.50);
-      const mepCost = Math.round(totalCost * 0.15);
-      const flooringCost = Math.round(totalCost * 0.13);
-      const finishesCost = totalCost - (structCost + mepCost + flooringCost);
-
-      const months = area < 1500 ? "5 - 7 Months" : area < 3000 ? "7 - 9 Months" : "10 - 14 Months";
-
-      const formatInr = (n) => '₹ ' + n.toLocaleString('en-IN');
-
-      totalCostEl.textContent = formatInr(totalCost);
-      rateEl.textContent = formatInr(effectiveRate);
-      structEl.textContent = formatInr(structCost);
-      mepEl.textContent = formatInr(mepCost);
-      floorEl.textContent = formatInr(flooringCost);
-      finishEl.textContent = formatInr(finishesCost);
-      durationEl.textContent = months;
-
-      const waMsg = `Hello ARC Associates, I calculated an estimate on your website for ${selectedOption.text.split('(')[0].trim()} with ${area} sq.ft area. Estimated Total: ${formatInr(totalCost)}. I would like to schedule a site inspection in Cuddalore.`;
-      whatsappBtn.href = `https://wa.me/919382312700?text=${encodeURIComponent(waMsg)}`;
-    };
-
-    [typeEl, areaEl, tierEl].forEach(el => {
-      if (el) el.addEventListener('input', calculate);
-    });
-
-    calculate();
-  }
-
-  /* ==========================================================================
      MATERIALS & HARDWARE RUNNING MARQUEE GENERATOR
      ========================================================================== */
   generateMaterialsMarqueeHtml(customTitle = 'PREMIUM MATERIALS &amp; CERTIFIED HARDWARE WE USE') {
+    const brands = [
+      {
+        title: 'Saint-Gobain Glass',
+        svg: `<svg viewBox="0 0 145 32" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 22 Q17 6 30 22" fill="none" stroke="#005596" stroke-width="3"/>
+                <path d="M9 22 Q17 11 26 22" fill="none" stroke="#009ee0" stroke-width="2"/>
+                <text x="36" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="12" fill="#005596" letter-spacing="0.5">SAINT-GOBAIN</text>
+              </svg>`
+      },
+      {
+        title: 'Kohler Luxury Sanitaryware',
+        svg: `<svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
+                <text x="55" y="23" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="17" fill="#111111" letter-spacing="3" text-anchor="middle">KOHLER</text>
+              </svg>`
+      },
+      {
+        title: 'Tata Tiscon Fe550D Steel',
+        svg: `<svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
+                <rect width="135" height="32" rx="4" fill="#004b87"/>
+                <text x="67" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#ffffff" letter-spacing="1" text-anchor="middle">TATA TISCON</text>
+              </svg>`
+      },
+      {
+        title: 'UltraTech Cement',
+        svg: `<svg viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg">
+                <rect width="130" height="32" rx="4" fill="#ffcb05"/>
+                <text x="65" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#231f20" letter-spacing="0.5" text-anchor="middle">UltraTech</text>
+              </svg>`
+      },
+      {
+        title: 'Asian Paints Royale',
+        svg: `<svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="16" r="10" fill="#e41b23"/>
+                <path d="M10 16 Q14 8 18 16" fill="none" stroke="#ffed00" stroke-width="3"/>
+                <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="14" fill="#333333">asianpaints</text>
+              </svg>`
+      },
+      {
+        title: 'CenturyPly Club Prime',
+        svg: `<svg viewBox="0 0 140 32" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="14,3 17,11 25,11 19,16 21,24 14,19 7,24 9,16 3,11 11,11" fill="#e2231a"/>
+                <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#e2231a" letter-spacing="-0.5">CENTURYPLY</text>
+              </svg>`
+      },
+      {
+        title: 'Merino Laminates',
+        svg: `<svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="55" cy="16" rx="52" ry="14" fill="none" stroke="#bd1e24" stroke-width="2"/>
+                <text x="55" y="21" font-family="'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="16" fill="#bd1e24" text-anchor="middle">merino</text>
+              </svg>`
+      },
+      {
+        title: 'Franke Kitchen Systems',
+        svg: `<svg viewBox="0 0 110 30" xmlns="http://www.w3.org/2000/svg">
+                <rect width="110" height="30" rx="3" fill="#e30613"/>
+                <text x="55" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#ffffff" letter-spacing="3" text-anchor="middle">FRANKE</text>
+              </svg>`
+      },
+      {
+        title: 'Jaquar Bath Fittings',
+        svg: `<svg viewBox="0 0 125 32" xmlns="http://www.w3.org/2000/svg">
+                <text x="5" y="20" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="20" fill="#006b77" letter-spacing="-0.5">jaquar</text>
+                <text x="76" y="28" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#222" letter-spacing="1">BATHROOM</text>
+              </svg>`
+      },
+      {
+        title: 'Blum Austria Motion Hardware',
+        svg: `<svg viewBox="0 0 95 30" xmlns="http://www.w3.org/2000/svg">
+                <rect width="95" height="30" rx="4" fill="#f36f21"/>
+                <text x="47" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-style="italic" font-size="18" fill="#ffffff" text-anchor="middle">blum</text>
+              </svg>`
+      },
+      {
+        title: 'Hettich German Hardware',
+        svg: `<svg viewBox="0 0 115 32" xmlns="http://www.w3.org/2000/svg">
+                <line x1="78" y1="5" x2="105" y2="5" stroke="#005b94" stroke-width="2"/>
+                <line x1="80" y1="8" x2="105" y2="8" stroke="#40b4e5" stroke-width="2"/>
+                <line x1="82" y1="11" x2="105" y2="11" stroke="#ffcc00" stroke-width="2"/>
+                <line x1="84" y1="14" x2="105" y2="14" stroke="#e30613" stroke-width="2"/>
+                <text x="5" y="24" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="18" fill="#000000" letter-spacing="-0.5">Hettich</text>
+              </svg>`
+      },
+      {
+        title: 'Häfele Architectural Solutions',
+        svg: `<svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
+                <text x="5" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">H</text>
+                <circle cx="28" cy="8" r="1.5" fill="#e30613"/>
+                <circle cx="34" cy="8" r="1.5" fill="#e30613"/>
+                <text x="23" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">ÄFELE</text>
+              </svg>`
+      },
+      {
+        title: 'Ebco Furniture Fittings',
+        svg: `<svg viewBox="0 0 85 30" xmlns="http://www.w3.org/2000/svg">
+                <rect width="85" height="30" rx="4" fill="#003366"/>
+                <ellipse cx="42" cy="15" rx="35" ry="11" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+                <text x="42" y="19" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="13" fill="#ffffff" text-anchor="middle">ebco</text>
+              </svg>`
+      },
+      {
+        title: 'Kajaria Vitrified Tiles',
+        svg: `<svg viewBox="0 0 125 32" xmlns="http://www.w3.org/2000/svg">
+                <rect width="125" height="32" rx="4" fill="#c4161c"/>
+                <text x="62" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="14" fill="#ffffff" letter-spacing="1.5" text-anchor="middle">KAJARIA</text>
+              </svg>`
+      }
+    ];
+
+    const pillsHtml = brands.map(b => `
+      <span class="brand-logo-pill" title="${b.title}">
+        ${b.svg}
+      </span>
+    `).join('');
+
     return `
-      <section class="materials-strip-section" data-reveal="fade-up">
+      <section class="materials-strip-section" aria-label="Certified construction materials and hardware brands">
         <div class="container">
           <div class="materials-strip-inner">
             <div class="materials-strip-label">
@@ -1644,203 +1614,12 @@ class ARCApp {
             </div>
             <div class="materials-marquee-container">
               <div class="materials-marquee-track">
-                <!-- Group 1 -->
-                <span class="brand-logo-pill" title="CenturyPly">
-                  <svg viewBox="0 0 140 32" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="14,3 17,11 25,11 19,16 21,24 14,19 7,24 9,16 3,11 11,11" fill="#e2231a"/>
-                    <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#e2231a" letter-spacing="-0.5">CENTURYPLY</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Merino Laminates">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="55" cy="16" rx="52" ry="14" fill="none" stroke="#bd1e24" stroke-width="2"/>
-                    <text x="55" y="21" font-family="'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="16" fill="#bd1e24" text-anchor="middle">merino</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Franke Kitchen Systems">
-                  <svg viewBox="0 0 110 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="110" height="30" rx="3" fill="#e30613"/>
-                    <text x="55" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#ffffff" letter-spacing="3" text-anchor="middle">FRANKE</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Jaquar Bath Fittings">
-                  <svg viewBox="0 0 125 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="5" y="20" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="20" fill="#006b77" letter-spacing="-0.5">jaquar</text>
-                    <text x="76" y="28" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#222" letter-spacing="1">BATHROOM</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Blum Austria">
-                  <svg viewBox="0 0 95 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="95" height="30" rx="4" fill="#f36f21"/>
-                    <text x="47" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-style="italic" font-size="18" fill="#ffffff" text-anchor="middle">blum</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Hettich Hardware">
-                  <svg viewBox="0 0 115 32" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="78" y1="5" x2="105" y2="5" stroke="#005b94" stroke-width="2"/>
-                    <line x1="80" y1="8" x2="105" y2="8" stroke="#40b4e5" stroke-width="2"/>
-                    <line x1="82" y1="11" x2="105" y2="11" stroke="#ffcc00" stroke-width="2"/>
-                    <line x1="84" y1="14" x2="105" y2="14" stroke="#e30613" stroke-width="2"/>
-                    <text x="5" y="24" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="18" fill="#000000" letter-spacing="-0.5">Hettich</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Häfele Germany">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="5" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">H</text>
-                    <circle cx="28" cy="8" r="1.5" fill="#e30613"/>
-                    <circle cx="34" cy="8" r="1.5" fill="#e30613"/>
-                    <text x="23" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">ÄFELE</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Ebco Hardware">
-                  <svg viewBox="0 0 85 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="85" height="30" rx="4" fill="#003366"/>
-                    <ellipse cx="42" cy="15" rx="35" ry="11" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                    <text x="42" y="19" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="13" fill="#ffffff" text-anchor="middle">ebco</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Asian Paints">
-                  <svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="14" cy="16" r="10" fill="#e41b23"/>
-                    <path d="M10 16 Q14 8 18 16" fill="none" stroke="#ffed00" stroke-width="3"/>
-                    <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="14" fill="#333333">asianpaints</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Saint-Gobain Glass">
-                  <svg viewBox="0 0 145 32" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 22 Q17 6 30 22" fill="none" stroke="#005596" stroke-width="3"/>
-                    <path d="M9 22 Q17 11 26 22" fill="none" stroke="#009ee0" stroke-width="2"/>
-                    <text x="36" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="12" fill="#005596" letter-spacing="0.5">SAINT-GOBAIN</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Kohler Luxury Sanitaryware">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="55" y="23" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="17" fill="#111111" letter-spacing="3" text-anchor="middle">KOHLER</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Tata Tiscon Fe550D Steel">
-                  <svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="135" height="32" rx="4" fill="#004b87"/>
-                    <text x="67" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#ffffff" letter-spacing="1" text-anchor="middle">TATA TISCON</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="UltraTech Cement">
-                  <svg viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="130" height="32" rx="4" fill="#ffcb05"/>
-                    <text x="65" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#231f20" letter-spacing="0.5" text-anchor="middle">UltraTech</text>
-                  </svg>
-                </span>
-
-                <!-- Group 2 (Exact Duplicate for Infinite Loop) -->
-                <span class="brand-logo-pill" title="CenturyPly">
-                  <svg viewBox="0 0 140 32" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="14,3 17,11 25,11 19,16 21,24 14,19 7,24 9,16 3,11 11,11" fill="#e2231a"/>
-                    <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#e2231a" letter-spacing="-0.5">CENTURYPLY</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Merino Laminates">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="55" cy="16" rx="52" ry="14" fill="none" stroke="#bd1e24" stroke-width="2"/>
-                    <text x="55" y="21" font-family="'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="16" fill="#bd1e24" text-anchor="middle">merino</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Franke Kitchen Systems">
-                  <svg viewBox="0 0 110 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="110" height="30" rx="3" fill="#e30613"/>
-                    <text x="55" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#ffffff" letter-spacing="3" text-anchor="middle">FRANKE</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Jaquar Bath Fittings">
-                  <svg viewBox="0 0 125 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="5" y="20" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="20" fill="#006b77" letter-spacing="-0.5">jaquar</text>
-                    <text x="76" y="28" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#222" letter-spacing="1">BATHROOM</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Blum Austria">
-                  <svg viewBox="0 0 95 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="95" height="30" rx="4" fill="#f36f21"/>
-                    <text x="47" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-style="italic" font-size="18" fill="#ffffff" text-anchor="middle">blum</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Hettich Hardware">
-                  <svg viewBox="0 0 115 32" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="78" y1="5" x2="105" y2="5" stroke="#005b94" stroke-width="2"/>
-                    <line x1="80" y1="8" x2="105" y2="8" stroke="#40b4e5" stroke-width="2"/>
-                    <line x1="82" y1="11" x2="105" y2="11" stroke="#ffcc00" stroke-width="2"/>
-                    <line x1="84" y1="14" x2="105" y2="14" stroke="#e30613" stroke-width="2"/>
-                    <text x="5" y="24" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="18" fill="#000000" letter-spacing="-0.5">Hettich</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Häfele Germany">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="5" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">H</text>
-                    <circle cx="28" cy="8" r="1.5" fill="#e30613"/>
-                    <circle cx="34" cy="8" r="1.5" fill="#e30613"/>
-                    <text x="23" y="23" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#707173" letter-spacing="1">ÄFELE</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Ebco Hardware">
-                  <svg viewBox="0 0 85 30" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="85" height="30" rx="4" fill="#003366"/>
-                    <ellipse cx="42" cy="15" rx="35" ry="11" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                    <text x="42" y="19" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="13" fill="#ffffff" text-anchor="middle">ebco</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Asian Paints">
-                  <svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="14" cy="16" r="10" fill="#e41b23"/>
-                    <path d="M10 16 Q14 8 18 16" fill="none" stroke="#ffed00" stroke-width="3"/>
-                    <text x="32" y="22" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="14" fill="#333333">asianpaints</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Saint-Gobain Glass">
-                  <svg viewBox="0 0 145 32" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 22 Q17 6 30 22" fill="none" stroke="#005596" stroke-width="3"/>
-                    <path d="M9 22 Q17 11 26 22" fill="none" stroke="#009ee0" stroke-width="2"/>
-                    <text x="36" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="12" fill="#005596" letter-spacing="0.5">SAINT-GOBAIN</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Kohler Luxury Sanitaryware">
-                  <svg viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg">
-                    <text x="55" y="23" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="17" fill="#111111" letter-spacing="3" text-anchor="middle">KOHLER</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="Tata Tiscon Fe550D Steel">
-                  <svg viewBox="0 0 135 32" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="135" height="32" rx="4" fill="#004b87"/>
-                    <text x="67" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#ffffff" letter-spacing="1" text-anchor="middle">TATA TISCON</text>
-                  </svg>
-                </span>
-
-                <span class="brand-logo-pill" title="UltraTech Cement">
-                  <svg viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="130" height="32" rx="4" fill="#ffcb05"/>
-                    <text x="65" y="21" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="13" fill="#231f20" letter-spacing="0.5" text-anchor="middle">UltraTech</text>
-                  </svg>
-                </span>
+                <div class="materials-marquee-group">
+                  ${pillsHtml}
+                </div>
+                <div class="materials-marquee-group" aria-hidden="true">
+                  ${pillsHtml}
+                </div>
               </div>
             </div>
           </div>
@@ -1852,6 +1631,18 @@ class ARCApp {
   /* ==========================================================================
      REVIEW CARD GENERATOR & SLIDER CONTROLLER
      ========================================================================== */
+  escapeReviewHtml(value, maxLength = 500) {
+    const text = String(value ?? '').trim().slice(0, maxLength);
+    const element = document.createElement('div');
+    element.textContent = text;
+    return element.innerHTML;
+  }
+
+  normalizeReviewRating(value) {
+    const rating = Number(value);
+    return rating === 4 || rating === 5 ? rating : 5;
+  }
+
   generateReviewCardHtml(r) {
     const avatarColors = [
       'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
@@ -1861,32 +1652,38 @@ class ARCApp {
       'linear-gradient(135deg, #e11d48 0%, #be123c 100%)',
       'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)'
     ];
-    const colorIndex = (r.author.charCodeAt(0) || 0) % avatarColors.length;
+    const author = this.escapeReviewHtml(r.author, 80) || 'ARC Client';
+    const role = this.escapeReviewHtml(r.role, 120) || 'Cuddalore Client';
+    const date = this.escapeReviewHtml(r.date, 40) || 'Recent';
+    const text = this.escapeReviewHtml(r.text, 1000) || 'Client testimonial';
+    const rating = this.normalizeReviewRating(r.rating);
+    const rawAuthor = String(r.author || 'ARC Client').trim();
+    const colorIndex = (rawAuthor.charCodeAt(0) || 0) % avatarColors.length;
     const avatarBg = avatarColors[colorIndex];
 
     return `
       <div class="review-card">
         <div class="review-header">
           <div class="review-author-info">
-            <div class="author-avatar" style="background: ${avatarBg};">${r.author.charAt(0)}</div>
+            <div class="author-avatar" style="background: ${avatarBg};">${author.charAt(0)}</div>
             <div class="author-details">
-              <h4 class="author-name">${r.author}</h4>
-              <p class="author-role">${r.role}</p>
+              <h4 class="author-name">${author}</h4>
+              <p class="author-role">${role}</p>
             </div>
           </div>
-          <div class="review-google-badge" title="Verified Google Review">
-            <i class="fab fa-google"></i>
+          <div class="review-google-badge" title="ARC Client Testimonial">
+            <i class="fas fa-quote-right"></i>
           </div>
         </div>
         <div class="review-rating-row">
           <div class="google-stars">
-            ${Array(r.rating).fill('<i class="fas fa-star"></i>').join('')}
+            ${Array(rating).fill('<i class="fas fa-star"></i>').join('')}
           </div>
-          <span class="review-date-badge">${r.date}</span>
+          <span class="review-date-badge">${date}</span>
         </div>
-        <p class="review-text">"${r.text}"</p>
+        <p class="review-text">"${text}"</p>
         <div class="review-footer">
-          <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Review</span>
+          <span class="verified-badge"><i class="fas fa-comment-dots"></i> Client Testimonial</span>
           <span class="review-verified-pill"><i class="fas fa-map-marker-alt"></i> Cuddalore</span>
         </div>
       </div>
@@ -1929,35 +1726,35 @@ class ARCApp {
       <section class="section" style="background: var(--primary-dark); color: #ffffff; padding: 60px 0;">
         <div class="container">
           <div class="badge badge-gold">Client Feedback</div>
-          <h1 style="font-size: 2.8rem; font-weight: 800; margin-top: 10px;">Google Reviews & Testimonials</h1>
+          <h1 style="font-size: 2.8rem; font-weight: 800; margin-top: 10px;">ARC Client Testimonials</h1>
           <p style="color: var(--text-light); max-width: 650px; margin-top: 10px; font-size: 1.1rem;">
-            Over 140+ 5-star ratings from homeowners, architects, and business clients across Cuddalore and surrounding districts.
+            Feedback shared by homeowners, architects, and business clients across Cuddalore and surrounding districts.
           </p>
         </div>
       </section>
 
-      <!-- Auto-Sliding Live Marquee Strip -->
+      <!-- Auto-Sliding Testimonials Marquee Strip -->
       <section class="section section-alt" style="overflow: hidden; padding-bottom: 30px;">
         <div class="container">
           <div class="google-reviews-header-card">
             <div class="google-score-box">
-              <i class="fab fa-google google-icon-large"></i>
+              <i class="fas fa-star google-icon-large"></i>
               <div class="google-score-details">
                 <div class="google-score-heading-row">
-                  <strong class="google-score-text">4.9 / 5.0 Star Rating</strong>
+                  <strong class="google-score-text">Client Experience</strong>
                   <div class="google-stars">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                   </div>
                 </div>
-                <p class="google-score-sub">Verified Google Business Profile | Cuddalore, Tamil Nadu</p>
+                <p class="google-score-sub">ARC Associates | Cuddalore, Tamil Nadu</p>
               </div>
             </div>
             <div class="google-header-actions">
               <div class="slider-status-tag">
-                <span class="live-dot"></span> Live Running Feed (${d.reviews.length} Reviews)
+                <span class="live-dot"></span> ${d.reviews.length} Client Testimonials
               </div>
               <button class="btn btn-primary" onclick="window.ARC_APP.openWriteReviewModal()">
-                <i class="fas fa-star"></i> Write a Google Review
+                <i class="fas fa-comment"></i> Share Your Feedback
               </button>
             </div>
           </div>
@@ -1996,11 +1793,11 @@ class ARCApp {
         <form id="new-review-form" onsubmit="event.preventDefault(); window.ARC_APP.submitNewReview();">
           <div class="form-field">
             <label>Your Name</label>
-            <input type="text" id="rev-name" class="form-input" required placeholder="e.g. S. Karthikeyan" />
+            <input type="text" id="rev-name" class="form-input" required maxlength="80" placeholder="e.g. S. Karthikeyan" />
           </div>
           <div class="form-field">
             <label>Your Project Location / City</label>
-            <input type="text" id="rev-loc" class="form-input" required placeholder="e.g. Homeowner, K.K. Nagar, Cuddalore" />
+            <input type="text" id="rev-loc" class="form-input" required maxlength="120" placeholder="e.g. Homeowner, K.K. Nagar, Cuddalore" />
           </div>
           <div class="form-field">
             <label>Rating</label>
@@ -2011,7 +1808,7 @@ class ARCApp {
           </div>
           <div class="form-field">
             <label>Your Review & Experience</label>
-            <textarea id="rev-text" class="form-textarea" required placeholder="Describe the quality of construction, timeline adherence, and team professionalism..."></textarea>
+            <textarea id="rev-text" class="form-textarea" required maxlength="1000" placeholder="Describe the quality of construction, timeline adherence, and team professionalism..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">
             Submit Review
@@ -2023,10 +1820,19 @@ class ARCApp {
   }
 
   submitNewReview() {
-    const name = document.getElementById('rev-name').value;
-    const role = document.getElementById('rev-loc').value;
-    const rating = parseInt(document.getElementById('rev-rating').value) || 5;
-    const text = document.getElementById('rev-text').value;
+    const name = document.getElementById('rev-name').value.trim();
+    const role = document.getElementById('rev-loc').value.trim();
+    const rating = this.normalizeReviewRating(document.getElementById('rev-rating').value);
+    const text = document.getElementById('rev-text').value.trim();
+
+    if (!name || !role || !text) {
+      alert('Please complete all required feedback fields.');
+      return;
+    }
+    if (name.length > 80 || role.length > 120 || text.length > 1000) {
+      alert('Please shorten your feedback before submitting.');
+      return;
+    }
 
     window.ARC_DATA.reviews.unshift({
       id: 'rev_' + Date.now(),
@@ -2035,12 +1841,12 @@ class ARCApp {
       rating: rating,
       date: 'Just now',
       text: text,
-      verified: true
+      source: 'Submitted Client Feedback'
     });
 
     this.closeModal();
     this.renderReviews();
-    alert("Thank you! Your review has been added to ARC Associates.");
+    alert("Thank you! Your feedback has been added for this browser session.");
   }
 
   /* ==========================================================================
@@ -2227,7 +2033,7 @@ class ARCApp {
     const waText = `Hello ARC Associates,%0A%0ANew Construction Enquiry:%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0ALocation: ${encodeURIComponent(loc)}%0AMessage: ${encodeURIComponent(msg)}`;
     
     // Open WhatsApp
-    window.open(`https://wa.me/919382312700?text=${waText}`, '_blank');
+    window.open(`https://wa.me/919382312700?text=${waText}`, '_blank', 'noopener,noreferrer');
     alert("Thank you! Your message has been prepared. You can now send it directly to ARC Associates on WhatsApp or our engineering team will call you back.");
   }
 
