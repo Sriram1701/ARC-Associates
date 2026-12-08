@@ -4197,8 +4197,9 @@ div.desktop-hero-only {
   position: absolute;
   z-index: 4;
   left: clamp(24px, 7vw, 120px);
+  right: clamp(24px, 7vw, 120px);
   bottom: clamp(130px, 19vh, 210px);
-  max-width: 720px;
+  max-width: 1120px;
   color: #ffffff;
   text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55);
   opacity: 0;
@@ -4213,13 +4214,18 @@ div.desktop-hero-only {
 }
 
 .hero-content-layer h1 {
-  max-width: 700px;
+  max-width: none;
   font-family: var(--font-heading);
   font-size: clamp(2.35rem, 4.8vw, 5.2rem);
   line-height: 1.03;
   letter-spacing: -0.035em;
   font-weight: 800;
   color: #ffffff;
+}
+
+.hero-content-layer h1 span {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-content-layer p {
@@ -4316,7 +4322,7 @@ div.desktop-hero-only {
   }
 
   .hero-content-layer h1 {
-    font-size: clamp(1.9rem, 9vw, 3rem);
+    font-size: clamp(1.2rem, 6vw, 3rem);
     line-height: 1.08;
   }
 
