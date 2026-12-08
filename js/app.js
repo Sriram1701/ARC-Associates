@@ -21,6 +21,8 @@ class ARCApp {
   }
 
   initEvents() {
+    this.initDesktopNavigationScroll();
+
     // Navigation link clicks
     document.addEventListener('click', (e) => {
       const target = e.target.closest('[data-nav]');
@@ -111,6 +113,32 @@ class ARCApp {
   /* ==========================================================================
      SCROLL PROGRESS & SCROLL REVEAL ENGINES
      ========================================================================== */
+  initDesktopNavigationScroll() {
+    this.desktopNavigationFrame = null;
+
+    const scheduleUpdate = () => {
+      if (this.desktopNavigationFrame) return;
+      this.desktopNavigationFrame = window.requestAnimationFrame(() => {
+        this.desktopNavigationFrame = null;
+        this.updateDesktopNavigationState();
+      });
+    };
+
+    this.updateDesktopNavigationState = () => {
+      const desktop = window.matchMedia('(min-width: 1024px)').matches;
+      const homeRoute = this.currentView === 'home';
+      const transparent = desktop && homeRoute && window.scrollY < 50;
+      const capsule = desktop && homeRoute && window.scrollY >= 50;
+
+      document.body.classList.toggle('home-nav-transparent', transparent);
+      document.body.classList.toggle('nav-capsule-active', capsule);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    this.updateDesktopNavigationState();
+  }
+
   initScrollProgress() {
     const bar = document.getElementById('scroll-progress-bar');
     if (!bar) return;
@@ -231,6 +259,9 @@ class ARCApp {
     document.body.classList.remove('home-hero-past');
     this.currentView = route;
     document.body.classList.toggle('home-view-active', route === 'home');
+    if (typeof this.updateDesktopNavigationState === 'function') {
+      this.updateDesktopNavigationState();
+    }
     this.updateActiveNav(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
