@@ -4294,6 +4294,19 @@ div.desktop-hero-only {
 /* Desktop scroll-responsive navigation: transparent over the homepage hero,
    then a centered floating white capsule while scrolling. */
 @media (min-width: 1024px) {
+  .home-view-active .main-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .home-view-active .hero-section {
+    height: 100vh;
+    height: 100svh;
+  }
+
   .home-view-active.home-nav-transparent .main-header {
     background: transparent;
     border-bottom: 1px solid transparent;
@@ -4317,6 +4330,7 @@ div.desktop-hero-only {
   .home-view-active.home-nav-transparent .brand-subtitle,
   .home-view-active.home-nav-transparent .nav-link {
     color: #ffffff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   }
 
   .home-view-active.home-nav-transparent .brand-subtitle {
@@ -4332,6 +4346,10 @@ div.desktop-hero-only {
 
   .home-view-active.nav-capsule-active .main-header,
   .nav-capsule-active .main-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
     background: transparent;
     border-bottom: 1px solid transparent;
     box-shadow: none;
